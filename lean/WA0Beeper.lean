@@ -1,0 +1,3 @@
+import WA0Beeper.Implications
+
+#print axioms WA0Beeper.beepsForever_iff_zfcWA0OneConsistent
