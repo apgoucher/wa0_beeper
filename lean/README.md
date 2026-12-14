@@ -18,6 +18,47 @@ The [root module](WA0Beeper.lean) prints the axiom dependencies of 1 ↔ 4.
 The equivalences are formalised in Lean. Proving them within Peano
 arithmetic is a separate problem.
 
+## The 24-state machine for q(5)
+
+[WA0Beeper.Q5](WA0Beeper/Q5.lean) proves the bounds for the
+[24-state binary machine](../q5/README.md). All theorem names below
+are in the namespace `WA0Beeper.Q5`. The proof uses the same finite
+tables and least positive row periods as the beeper.
+
+| Theorem | Statement |
+|:--|:--|
+| [`halts_iff`](WA0Beeper/Q5/Halting.lean) | The machine halts from the blank tape iff some order $d$ has first-row period at least 32. |
+| [`halts_with_bounds`](WA0Beeper/Q5/Halting.lean) | If such an order exists, the first halt takes more than $2^{2^{q(5)}}$ instructions and leaves at least $2^{q(5)}+2$ ones. |
+| [`busy_beaver_bounds`](WA0Beeper/Q5.lean) | Under the same hypothesis, $S(24)\ge\Sigma(24)\ge 2^{q(5)}+2$ and $S(24)>2^{2^{q(5)}}$. |
+| [`busy_beaver_of_unbounded`](WA0Beeper/Q5.lean) | Unbounded first-row periods imply both strict lower bounds. |
+
+Given a witness of existence `h`, `q5 h` is the least such order.
+The width of that table is $2^{q(5)}$.
+
+* [Machine](WA0Beeper/Q5/Machine.lean) gives the 48 instructions,
+  the blank start in E and the external halt in C on zero.
+  `Path c k d` means that execution from `c` reaches `d` after at
+  least `k` instructions.
+* [Copy](WA0Beeper/Q5/Copy.lean), [Counter](WA0Beeper/Q5/Counter.lean)
+  and [Evaluator](WA0Beeper/Q5/Evaluator.lean) prove the recursive
+  product evaluation and charge the scans in every seeded copy.
+  [Work](WA0Beeper/Q5/Work.lean) counts repeated calls with equal
+  arguments to obtain the doubly exponential bound.
+* [Threshold](WA0Beeper/Q5/Threshold.lean) connects the trial to the
+  first-row period and computes the exact first positive result.
+  [Rounds](WA0Beeper/Q5/Rounds.lean) shows that every trial up to
+  and including the first success is reached. If no trial succeeds,
+  execution reaches arbitrarily late trials.
+* [Marks](WA0Beeper/Q5/Marks.lean) counts ones in a finite interval
+  after the last write. The active run, two guards and counter mark
+  suffice, regardless of the older tape contents.
+  [BusyBeaver](WA0Beeper/Q5/BusyBeaver.lean) constructs both maxima
+  over all binary programs on the same 24 states, counting the halt
+  instruction and its write.
+
+To check just this proof after fetching the [dependencies](#building),
+run `lake build WA0Beeper.Q5` in this directory.
+
 ## The machine and the algebra
 
 `WA0Beeper.beepsForever_iff_firstRowUnbounded` proves equivalence 1 ↔ 2 of the
@@ -290,13 +331,15 @@ above and reason there about sets of graphs. Here is how this works.
 ## Building
 
 Run these commands from this directory with the toolchain in
-[lean-toolchain](lean-toolchain). The root module prints the axioms of
-`WA0Beeper.beepsForever_iff_zfcWA0OneConsistent` during the build.
+[lean-toolchain](lean-toolchain). The root module prints the axiom
+dependencies of the beeper equivalence and the 24-state results.
 
 ```sh
 lake exe cache get \
   Mathlib.Algebra.Order.Ring.Canonical Mathlib.Algebra.Order.Ring.Defs \
   Mathlib.Data.Countable.Basic Mathlib.Data.Fin.Basic Mathlib.Data.Fin.Tuple.Basic \
+  Mathlib.Data.Fintype.Card Mathlib.Data.Fintype.Option Mathlib.Data.Fintype.Pi \
+  Mathlib.Data.Fintype.Prod Mathlib.Data.Set.Finite.Lattice Mathlib.Data.Set.Finite.Lemmas \
   Mathlib.Data.Nat.Basic Mathlib.Data.Nat.Find Mathlib.Data.Quot Mathlib.Data.Set.Basic \
   Mathlib.Logic.Equiv.Basic Mathlib.Logic.Function.Iterate \
   Mathlib.Logic.Godel.GodelBetaFunction Mathlib.Logic.Relation \

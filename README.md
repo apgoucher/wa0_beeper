@@ -39,14 +39,21 @@ strengthened to prove 1-consistency, this would establish a much weaker
 assumption than `I3` that suffices to show that the machine beeps
 infinitely many times.
 
-The 26-state beeper is based on a 25-state busy beaver in a
-[repo](https://github.com/hzyhhzy/laver-table-results/tree/main/busy-beaver)
-by the contributor 'hzyhhzy'. The same contributor also constructed
+The 26-state beeper builds on
+[hzyhhzy's busy beaver constructions](https://github.com/hzyhhzy/laver-table-results/tree/main/busy-beaver).
+The same contributor also constructed
 a 26-state busy beaver that halts in a number of steps lower-bounded
 by q(q(q(16))), where q(n) is the lowest index of a Laver table with
 first-row period >= 2^n.
 
 This 26-state beeper was discovered with the help of GPT-6.2 Astra.
+
+For a halting variant, see the [24-state binary machine for q(5)](./q5/README.md).
+It halts from a blank tape exactly when some finite Laver table has
+first-row period at least 32. If it halts, it takes more than `2^(2^q(5))`
+steps and leaves at least `2^q(5) + 2` ones on the tape. The
+[Lean proof](./lean/WA0Beeper/Q5.lean) establishes both Busy Beaver bounds.
+This machine was discovered by GPT-6.3 Astra together with Kissat.
 
 Transition table
 ----------------
